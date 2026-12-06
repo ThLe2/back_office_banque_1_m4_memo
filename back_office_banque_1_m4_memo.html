@@ -52,7 +52,7 @@ textarea:disabled{background:#F7F2F5}
 .coche label{display:block;padding:4px 0;cursor:pointer}
 footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;border-top:1px solid var(--filet);margin-top:44px}
 @media(max-width:640px){.duo,.tri{grid-template-columns:1fr}h1{font-size:22px}}
-@media print{.actions{display:none}body{background:#fff}header.bandeau{-webkit-print-color-adjust:exact;print-color-adjust:exact}.carte{break-inside:avoid}}</style></head>
+@media print{.actions{display:none}body{background:#fff}header.bandeau{-webkit-print-color-adjust:exact;print-color-adjust:exact}.carte{break-inside:avoid}}.pdf-en-cours .actions{display:none}</style></head>
 <body>
 <header class="bandeau"><div class="wrap">
  <div class="chapitre">Back office banque 1 <span>/</span> Module 4</div><h1>Fiche mémo — Apporter des réponses rapides</h1><p class="sous">Prioriser, puis répondre court et précis</p>
@@ -63,8 +63,30 @@ footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 1
 <tr><td>Important, pas urgent</td><td>Planifié dans la journée</td><td>Changement d’adresse, procuration</td></tr>
 <tr><td>Urgent, peu important</td><td>Rapide</td><td>Demande de RIB</td></tr>
 <tr><td>Ni l’un ni l’autre</td><td>En dernier, mais traité</td><td>Avis sur un service</td></tr></tbody></table>
-<div class="enc ci"><span class="t">Attention</span>Le ton du client ne fait pas la priorité : un message en colère n’est pas forcément urgent.</div></div><h2><span class="num">2 ·</span>Tenir les délais</h2><div class="carte"><ol><li><b>Accuser réception</b> : le client sait que sa demande est prise en charge.</li><li><b>Annoncer un délai réaliste</b> : mieux vaut tenir une promesse modeste.</li><li><b>Suivre</b> : relancer en interne, revenir vers le client.</li></ol></div><h2><span class="num">3 ·</span>La structure du courriel</h2><div class="carte"><p>Objet explicite → formule d’appel → accroche qui reprend la demande → réponse → suite donnée → formule de politesse → signature.</p><p>La lettre suit la même logique, avec les coordonnées, le lieu et la date.</p></div><h2><span class="num">4 ·</span>Écrire court et précis</h2><div class="carte"><table><thead><tr><th>À éviter</th><th>À préférer</th></tr></thead><tbody><tr><td>Nous tenons à vous informer que votre demande a bien été prise en compte par nos services.</td><td>Nous avons bien reçu votre demande.</td></tr><tr><td>La modification a été effectuée par nos soins.</td><td>Nous avons modifié votre adresse.</td></tr><tr><td>Votre dossier sera traité dans les meilleurs délais possibles.</td><td>Nous traitons votre dossier sous deux jours ouvrés.</td></tr></tbody></table><div class="enc">Phrases courtes, mots simples, voix active, information précise. <b>Ni trop court</b> (sec, sans formule), <b>ni trop long</b> (l’information se noie).</div></div><h2><span class="num">✓</span>À retenir</h2><div class="carte"><ul><li><b>Urgence</b> et <b>importance</b> décident de l’ordre de traitement.</li><li>On accuse réception, on annonce un <b>délai réaliste</b>, on <b>suit</b>.</li><li>Une <b>structure</b> fixe : objet, appel, accroche, réponse, suite, politesse, signature.</li><li><b>Tout ce qu’il faut, rien de plus.</b></li></ul></div><div class="actions"><button class="btn sec" onclick="window.print()">Imprimer la fiche</button></div>
+<div class="enc ci"><span class="t">Attention</span>Le ton du client ne fait pas la priorité : un message en colère n’est pas forcément urgent.</div></div><h2><span class="num">2 ·</span>Tenir les délais</h2><div class="carte"><ol><li><b>Accuser réception</b> : le client sait que sa demande est prise en charge.</li><li><b>Annoncer un délai réaliste</b> : mieux vaut tenir une promesse modeste.</li><li><b>Suivre</b> : relancer en interne, revenir vers le client.</li></ol></div><h2><span class="num">3 ·</span>La structure du courriel</h2><div class="carte"><p>Objet explicite → formule d’appel → contexte qui reprend la demande → réponse → suite donnée → formule de politesse → signature.</p><p>La lettre suit la même logique, avec les coordonnées, le lieu et la date.</p></div><h2><span class="num">4 ·</span>Écrire court et précis</h2><div class="carte"><table><thead><tr><th>À éviter</th><th>À préférer</th></tr></thead><tbody><tr><td>Nous tenons à vous informer que votre demande a bien été prise en compte par nos services.</td><td>Nous avons bien reçu votre demande.</td></tr><tr><td>La modification a été effectuée par nos soins.</td><td>Nous avons modifié votre adresse.</td></tr><tr><td>Votre dossier sera traité dans les meilleurs délais possibles.</td><td>Nous traitons votre dossier sous deux jours ouvrés.</td></tr></tbody></table><div class="enc">Phrases courtes, mots simples, voix active, information précise. <b>Ni trop court</b> (sec, sans formule), <b>ni trop long</b> (l’information se noie).</div></div><h2><span class="num">✓</span>À retenir</h2><div class="carte"><ul><li><b>Urgence</b> et <b>importance</b> décident de l’ordre de traitement.</li><li>On accuse réception, on annonce un <b>délai réaliste</b>, on <b>suit</b>.</li><li>Une <b>structure</b> fixe : objet, appel, contexte, réponse, suite, politesse, signature.</li><li><b>Tout ce qu’il faut, rien de plus.</b></li></ul></div><div class="actions"><button class="btn" id="pdf">Télécharger la fiche en PDF</button> <button class="btn sec" onclick="window.print()">Imprimer</button></div>
 <footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
 </div>
-<script></script>
+<script>
+document.getElementById('pdf').addEventListener('click', function () {
+  var btn = this; btn.disabled = true; btn.textContent = 'Préparation du PDF…';
+  function fin() { btn.disabled = false; btn.textContent = 'Télécharger la fiche en PDF'; }
+  function generer() {
+    var el = document.createElement('div');
+    el.style.cssText = 'width:730px;background:#FAF6F8';
+    el.appendChild(document.querySelector('body > header').cloneNode(true));
+    var w = document.querySelector('body > .wrap').cloneNode(true);
+    w.style.margin = '0'; w.style.maxWidth = 'none';
+    window.scrollTo(0, 0);
+    Array.prototype.forEach.call(w.querySelectorAll('.actions'), function (x) { x.remove(); });
+    el.appendChild(w);
+    html2pdf().set({ margin: [8, 8, 10, 8], filename: 'fiche_memo_back_office_banque_1_m4.pdf', image: { type: 'jpeg', quality: 0.95 },
+      html2canvas: { scale: 2, useCORS: true, backgroundColor: '#FAF6F8' }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+      pagebreak: { mode: ['css', 'legacy'], avoid: ['.carte', 'tr', 'li'] } }).from(el).save().then(fin, function () { fin(); window.print(); });
+  }
+  if (window.html2pdf) return generer();
+  var s = document.createElement('script');
+  s.src = 'https://thle2.github.io/espace-formation/vendor/html2pdf.bundle.min.js';
+  s.onload = generer; s.onerror = function () { fin(); window.print(); };
+  document.head.appendChild(s);
+});</script>
 </body></html>
